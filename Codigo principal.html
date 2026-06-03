@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Scriptorium | Panel de Gestión</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav id="sidebar">
+        <div class="logo-container">
+            <i class="fa-solid fa-bars" id="btn-toggle" style="cursor: pointer;"></i>
+            <span class="logo-text">El Scriptorium</span>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" onclick="mostrarSeccion('vista-inicio')"><i class="fa-solid fa-house"></i> <span>Inicio</span></a></li>
+            <li><a href="#" onclick="mostrarSeccion('vista-catalogo')"><i class="fa-solid fa-book-open"></i> <span>Catálogo</span></a></li>
+            <li><a href="#" onclick="mostrarSeccion('vista-prestamos')"><i class="fa-solid fa-hand-holding-hand"></i> <span>Préstamos</span></a></li>
+            <li><a href="#" onclick="mostrarSeccion('vista-reportes')"><i class="fa-solid fa-chart-pie"></i> <span>Reportes</span></a></li>
+        </ul>
+    </nav>
+
+    <main id="main-content">
+        <header class="user-header">
+    <div class="user-info">
+        <span class="user-name">Julián Mayorquin</span>
+        <div class="user-avatar">
+            <i class="fa-solid fa-user"></i>
+        </div>
+    </div>
+        </header>
+        
+        <section id="vista-inicio" class="seccion-app">
+            <header class="seccion-header">
+                <h1>👋 Bienvenido de nuevo</h1>
+                <p>Resumen general de la biblioteca en tiempo real.</p>
+            </header>
+            
+            <div class="grid-stats">
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #3498db;"><i class="fa-solid fa-book"></i></div>
+                    <div class="stat-info">
+                        <h3>1,245</h3>
+                        <p>Libros Totales</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #f39c12;"><i class="fa-solid fa-handshake"></i></div>
+                    <div class="stat-info">
+                        <h3>42</h3>
+                        <p>Préstamos Activos</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="color: #2ecc71;"><i class="fa-solid fa-users"></i></div>
+                    <div class="stat-info">
+                        <h3>850</h3>
+                        <p>Usuarios Registrados</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vista-catalogo" class="seccion-app" style="display: none;">
+            <header class="seccion-header header-flex">
+                <div>
+                    <h1>📚 Catálogo de Biblioteca</h1>
+                    <p>Explora nuestra colección disponible.</p>
+                </div>
+                <div class="buscador-container">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="buscador" placeholder="Buscar por título..." onkeyup="buscarLibro()">
+                </div>
+            </header>
+
+            <div class="grid-libros" id="contenedor-libros">
+                <div class="tarjeta-libro">
+                    <div class="portada gradient-1"><i class="fa-solid fa-book"></i></div>
+                    <div class="info-libro">
+                        <h3>Cien Años de Soledad</h3>
+                        <p>Ficción / Realismo Mágico</p>
+                        <span class="badge verde">Disponible</span>
+                        <button class="btn-primario">Solicitar</button>
+                    </div>
+                </div>
+                <div class="tarjeta-libro">
+                    <div class="portada gradient-2"><i class="fa-solid fa-book-journal-whills"></i></div>
+                    <div class="info-libro">
+                        <h3>Don Quijote de la Mancha</h3>
+                        <p>Clásico / Novela</p>
+                        <span class="badge verde">Disponible</span>
+                        <button class="btn-primario">Solicitar</button>
+                    </div>
+                </div>
+                <div class="tarjeta-libro">
+                    <div class="portada gradient-3"><i class="fa-solid fa-book-atlas"></i></div>
+                    <div class="info-libro">
+                        <h3>Java para Novatos</h3>
+                        <p>Tecnología / Programación</p>
+                        <span class="badge rojo">Agotado</span>
+                        <button class="btn-secundario" disabled>No Disponible</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="vista-prestamos" class="seccion-app" style="display: none;">
+            <header class="seccion-header">
+                <h1>🛒 Gestión de Préstamos</h1>
+                <p>Revisa tus libros pendientes por devolver.</p>
+            </header>
+            <div class="alerta-prestamo">
+                <div class="icono-alerta"><i class="fa-solid fa-clock"></i></div>
+                <div class="info-alerta">
+                    <h3>Arquitectura de Computadores (Ed. 5)</h3>
+                    <p>Fecha límite de entrega: <strong>Hoy a las 6:00 PM</strong></p>
+                    <span class="texto-urgente">¡Atención! Evita sanciones devolviendo el libro a tiempo.</span>
+                </div>
+                <button class="btn-primario">Renovar</button>
+            </div>
+        </section>
+
+        <section id="vista-reportes" class="seccion-app" style="display: none;">
+            <header class="seccion-header">
+                <h1>📊 Reportes y Estadísticas</h1>
+                <p>Historial reciente de movimientos en la biblioteca.</p>
+            </header>
+            
+            <div class="tabla-container">
+                <table class="tabla-reportes">
+                    <thead>
+                        <tr>
+                            <th>ID Transacción</th>
+                            <th>Usuario</th>
+                            <th>Libro</th>
+                            <th>Fecha</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#TRX-001</td>
+                            <td>Carlos Gómez</td>
+                            <td>Java para Novatos</td>
+                            <td>22 Abr 2026</td>
+                            <td><span class="badge rojo">Prestado</span></td>
+                        </tr>
+                        <tr>
+                            <td>#TRX-002</td>
+                            <td>María López</td>
+                            <td>Cien Años de Soledad</td>
+                            <td>20 Abr 2026</td>
+                            <td><span class="badge verde">Devuelto</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
